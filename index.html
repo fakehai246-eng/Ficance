@@ -1,285 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Professional investment services helping you grow wealth securely.">
-<title>Apex Investment Services</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floppy Bird: India Sky Run</title>
+  <style>
+    :root {
+      --bg-top: #87ceeb;
+      --bg-bottom: #ffe8a3;
+      --earth: #8bc34a;
+      --pipe: #2e7d32;
+      --pipe-edge: #1b5e20;
+      --accent: #ff8f00;
+      --text: #1f2937;
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; }
 
-<style>
-:root{
---primary:#0f172a;
---accent:#2563eb;
---text:#334155;
---light:#f8fafc;
---white:#ffffff;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, #f8fafc, #e2e8f0);
+      padding: 16px;
+    }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+    .game-shell {
+      width: min(95vw, 480px);
+      text-align: center;
+    }
 
-body{
-font-family:'Inter',sans-serif;
-color:var(--text);
-line-height:1.6;
-}
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+    }
 
-.container{
-max-width:1200px;
-margin:auto;
-padding:0 20px;
-}
+    p { margin: 0 0 12px; }
 
-header{
-background:white;
-position:fixed;
-width:100%;
-top:0;
-box-shadow:0 2px 10px rgba(0,0,0,0.05);
-}
+    canvas {
+      width: 100%;
+      aspect-ratio: 3 / 5;
+      border: 3px solid #0f172a;
+      border-radius: 12px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+      background: linear-gradient(var(--bg-top), var(--bg-bottom));
+      display: block;
+    }
 
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-height:70px;
-}
+    .hud {
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
 
-.logo{
-font-size:1.5rem;
-font-weight:700;
-}
-
-.nav-links{
-display:flex;
-gap:30px;
-list-style:none;
-}
-
-.nav-links a{
-text-decoration:none;
-color:var(--text);
-font-weight:500;
-}
-
-.hero{
-height:100vh;
-display:flex;
-align-items:center;
-background:linear-gradient(135deg,#f8fafc,#e2e8f0);
-padding-top:70px;
-}
-
-.hero h1{
-font-size:3rem;
-margin-bottom:20px;
-color:var(--primary);
-}
-
-.hero p{
-margin-bottom:30px;
-}
-
-.btn{
-padding:12px 30px;
-background:var(--accent);
-color:white;
-border:none;
-border-radius:5px;
-cursor:pointer;
-text-decoration:none;
-}
-
-.section{
-padding:80px 0;
-}
-
-.about-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:40px;
-align-items:center;
-}
-
-.about-image{
-height:300px;
-background:#cbd5e1;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.services{
-background:#f8fafc;
-}
-
-.services-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:30px;
-}
-
-.service-card{
-background:white;
-padding:30px;
-border-radius:10px;
-box-shadow:0 4px 6px rgba(0,0,0,0.05);
-}
-
-.blog-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:30px;
-}
-
-.blog-card{
-border:1px solid #e2e8f0;
-border-radius:10px;
-padding:20px;
-}
-
-.contact{
-background:#0f172a;
-color:white;
-}
-
-.contact-form{
-max-width:600px;
-margin:auto;
-}
-
-.contact-form input,
-.contact-form textarea{
-width:100%;
-padding:12px;
-margin-bottom:15px;
-border-radius:5px;
-border:none;
-}
-
-footer{
-background:#020617;
-color:#94a3b8;
-text-align:center;
-padding:30px 0;
-}
-
-@media(max-width:768px){
-.about-grid{
-grid-template-columns:1fr;
-}
-.nav-links{
-display:none;
-}
-.hero h1{
-font-size:2rem;
-}
-}
-</style>
+    .pill {
+      display: inline-block;
+      margin: 0 6px;
+      padding: 6px 10px;
+      background: #ffffff;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+  </style>
 </head>
-
 <body>
+  <main class="game-shell">
+    <h1>🕊️ Floppy Bird: India Sky Run</h1>
+    <p>Tap <strong>Space</strong> / <strong>Click</strong> to fly through kites and poles over an Indian skyline.</p>
+    <canvas id="game" width="420" height="700" aria-label="Floppy Bird game"></canvas>
+    <div class="hud">
+      <span class="pill">Avoid: Kites, poles</span>
+      <span class="pill">Bonus vibe: Taj silhouette + tricolor banners</span>
+    </div>
+  </main>
 
-<header>
-<div class="container">
-<nav>
-<div class="logo">Apex Invest</div>
-<ul class="nav-links">
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#insights">Insights</a></li>
-<li><a href="#contact" class="btn">Contact</a></li>
-</ul>
-</nav>
-</div>
-</header>
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
 
-<section id="home" class="hero">
-<div class="container">
-<h1>Smart Investing for a Secure Future</h1>
-<p>Modern financial strategies designed to help you grow and protect your wealth.</p>
-<a href="#contact" class="btn">Get Started</a>
-</div>
-</section>
+    const state = {
+      bird: { x: 90, y: 280, vy: 0, r: 16 },
+      gravity: 0.42,
+      flap: -7.8,
+      pipes: [],
+      frame: 0,
+      score: 0,
+      best: Number(localStorage.getItem('floppyBirdBest') || 0),
+      playing: false,
+      over: false
+    };
 
-<section id="about" class="section">
-<div class="container about-grid">
-<div>
-<h2>About Us</h2>
-<p>We help individuals and businesses make smarter investment decisions using modern financial strategies.</p>
-</div>
-<div class="about-image">Image</div>
-</div>
-</section>
+    function reset() {
+      state.bird.y = 280;
+      state.bird.vy = 0;
+      state.pipes = [];
+      state.frame = 0;
+      state.score = 0;
+      state.over = false;
+      state.playing = false;
+    }
 
-<section id="services" class="section services">
-<div class="container">
-<h2>Services</h2>
-<div class="services-grid">
-<div class="service-card">
-<h3>Portfolio Management</h3>
-<p>Professional management of your investments.</p>
-</div>
+    function flap() {
+      if (state.over) {
+        reset();
+        return;
+      }
+      state.playing = true;
+      state.bird.vy = state.flap;
+    }
 
-<div class="service-card">
-<h3>Financial Planning</h3>
-<p>Customized plans to achieve your financial goals.</p>
-</div>
+    addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flap();
+      }
+    });
+    canvas.addEventListener('pointerdown', flap);
 
-<div class="service-card">
-<h3>Wealth Advisory</h3>
-<p>Expert advice to grow and protect wealth.</p>
-</div>
-</div>
-</div>
-</section>
+    function spawnPipe() {
+      const gap = 170;
+      const topH = 90 + Math.random() * 300;
+      state.pipes.push({ x: canvas.width + 40, w: 70, topH, gap, passed: false });
+    }
 
-<section id="insights" class="section">
-<div class="container">
-<h2>Insights</h2>
-<div class="blog-grid">
-<div class="blog-card">
-<h3>Market Trends 2026</h3>
-<p>Understanding the latest market opportunities.</p>
-</div>
+    function update() {
+      state.frame += 1;
+      if (!state.playing || state.over) return;
 
-<div class="blog-card">
-<h3>Investment Strategies</h3>
-<p>Smart strategies for long-term growth.</p>
-</div>
+      if (state.frame % 95 === 0) spawnPipe();
 
-<div class="blog-card">
-<h3>Financial Planning Tips</h3>
-<p>How to secure your financial future.</p>
-</div>
-</div>
-</div>
-</section>
+      state.bird.vy += state.gravity;
+      state.bird.y += state.bird.vy;
 
-<section id="contact" class="section contact">
-<div class="container">
-<h2>Contact Us</h2>
+      for (const p of state.pipes) {
+        p.x -= 2.8;
 
-<form class="contact-form">
-<input type="text" placeholder="Your Name" required>
-<input type="email" placeholder="Your Email" required>
-<textarea rows="5" placeholder="Your Message"></textarea>
-<button class="btn">Send Message</button>
-</form>
+        if (!p.passed && p.x + p.w < state.bird.x) {
+          p.passed = true;
+          state.score += 1;
+          state.best = Math.max(state.best, state.score);
+          localStorage.setItem('floppyBirdBest', String(state.best));
+        }
 
-</div>
-</section>
+        const hitX = state.bird.x + state.bird.r > p.x && state.bird.x - state.bird.r < p.x + p.w;
+        const hitY = state.bird.y - state.bird.r < p.topH || state.bird.y + state.bird.r > p.topH + p.gap;
+        if (hitX && hitY) state.over = true;
+      }
 
-<footer>
-<p>© 2026 Apex Investment Services. All rights reserved.</p>
-</footer>
+      state.pipes = state.pipes.filter(p => p.x + p.w > -10);
 
+      if (state.bird.y + state.bird.r >= canvas.height - 70 || state.bird.y - state.bird.r <= 0) {
+        state.over = true;
+      }
+    }
+
+    function drawBackground() {
+      const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      g.addColorStop(0, '#8dd5ff');
+      g.addColorStop(0.65, '#ffeebf');
+      g.addColorStop(1, '#ffd27a');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Taj-style silhouette
+      ctx.fillStyle = '#4b5563';
+      ctx.globalAlpha = 0.35;
+      ctx.fillRect(45, canvas.height - 190, 180, 120);
+      ctx.beginPath();
+      ctx.arc(135, canvas.height - 190, 42, Math.PI, 2 * Math.PI);
+      ctx.fill();
+      ctx.fillRect(65, canvas.height - 220, 20, 30);
+      ctx.fillRect(185, canvas.height - 220, 20, 30);
+      ctx.globalAlpha = 1;
+
+      // Tricolor pennants
+      for (let i = 0; i < 5; i++) {
+        const x = 20 + i * 95 - (state.frame % 95);
+        ctx.strokeStyle = '#6b7280';
+        ctx.beginPath();
+        ctx.moveTo(x, 80);
+        ctx.lineTo(x + 70, 95);
+        ctx.stroke();
+
+        ['#ff9933', '#ffffff', '#138808'].forEach((c, idx) => {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.moveTo(x + idx * 18, 83 + idx * 3);
+          ctx.lineTo(x + 14 + idx * 18, 86 + idx * 3);
+          ctx.lineTo(x + idx * 18, 90 + idx * 3);
+          ctx.closePath();
+          ctx.fill();
+        });
+      }
+
+      ctx.fillStyle = '#6fb44f';
+      ctx.fillRect(0, canvas.height - 70, canvas.width, 70);
+      ctx.fillStyle = '#78614f';
+      ctx.fillRect(0, canvas.height - 60, canvas.width, 12);
+    }
+
+    function drawPipe(p) {
+      ctx.fillStyle = '#2e7d32';
+      ctx.fillRect(p.x, 0, p.w, p.topH);
+      ctx.fillRect(p.x, p.topH + p.gap, p.w, canvas.height - (p.topH + p.gap));
+      ctx.fillStyle = '#1b5e20';
+      ctx.fillRect(p.x - 4, p.topH - 16, p.w + 8, 16);
+      ctx.fillRect(p.x - 4, p.topH + p.gap, p.w + 8, 16);
+
+      // kite obstacle marker
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(p.x + p.w / 2, p.topH + p.gap / 2 - 20);
+      ctx.lineTo(p.x + p.w / 2 + 14, p.topH + p.gap / 2);
+      ctx.lineTo(p.x + p.w / 2, p.topH + p.gap / 2 + 20);
+      ctx.lineTo(p.x + p.w / 2 - 14, p.topH + p.gap / 2);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawBird() {
+      const b = state.bird;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(Math.max(-0.6, Math.min(0.8, b.vy * 0.06)));
+
+      ctx.fillStyle = '#ffd54f';
+      ctx.beginPath();
+      ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ff8f00';
+      ctx.beginPath();
+      ctx.moveTo(10, -2);
+      ctx.lineTo(24, 3);
+      ctx.lineTo(10, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.arc(5, -5, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawText() {
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 34px Arial';
+      ctx.fillText(String(state.score), canvas.width / 2 - 10, 55);
+
+      ctx.font = 'bold 18px Arial';
+      ctx.fillStyle = '#111827';
+      ctx.fillText(`Best: ${state.best}`, 16, 34);
+
+      if (!state.playing && !state.over) {
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.fillRect(40, 265, canvas.width - 80, 120);
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 24px Arial';
+        ctx.fillText('Press Space / Tap', 98, 320);
+      }
+
+      if (state.over) {
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 34px Arial';
+        ctx.fillText('Game Over', 118, 310);
+        ctx.font = '20px Arial';
+        ctx.fillText('Tap or press Space to restart', 75, 348);
+      }
+    }
+
+    function render() {
+      update();
+      drawBackground();
+      state.pipes.forEach(drawPipe);
+      drawBird();
+      drawText();
+      requestAnimationFrame(render);
+    }
+
+    reset();
+    render();
+  </script>
 </body>
-  </html>
+</html>
